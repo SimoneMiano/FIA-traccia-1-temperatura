@@ -29,3 +29,7 @@ fine = input("Data finale (YYYY-MM-DD, invio per nessuna): ").strip()
 dati = leggi_csv(percorso)
 filtrati = filtra_per_data(dati, inizio, fine)
 print(len(dati), "righe lette,", len(filtrati), "nel periodo")
+
+if not filtrati:
+    print("Nessuna misurazione nell'intervallo selezionato.")
+    raise SystemExit
