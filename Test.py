@@ -12,7 +12,7 @@ print(group_temperatures(records)) """
 
 
 
-from analysis import compute_station_stats
+"""from analysis import compute_station_stats
 
 records = [
     {"station": "S01", "temperature": 20.0}, {"station": "S02", "temperature": 20.0},
@@ -27,4 +27,4 @@ records = [
 
 stats = compute_station_stats(records)
 for station, s in stats.items():
-    print(station, s)
+    print(station, s) """
