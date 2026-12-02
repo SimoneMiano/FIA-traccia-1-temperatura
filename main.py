@@ -1,3 +1,4 @@
+from analysis import compute_station_stats, station_with_max_range
 import csv
 
 def leggi_csv(percorso):
@@ -33,3 +34,11 @@ print(len(dati), "righe lette,", len(filtrati), "nel periodo")
 if not filtrati:
     print("Nessuna misurazione nell'intervallo selezionato.")
     raise SystemExit
+
+stats = compute_station_stats(filtrati)
+for stazione, s in stats.items():
+    print(f"{stazione}: media {s['mean_temperature']:.2f}, "
+          f"escursione {s['temperature_range']:.2f}, "
+          f"sopra la media {s['above_mean']}")
+print("Stazione con escursione maggiore:", station_with_max_range(stats))
+
