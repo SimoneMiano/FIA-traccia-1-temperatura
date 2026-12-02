@@ -42,3 +42,13 @@ for stazione, s in stats.items():
           f"sopra la media {s['above_mean']}")
 print("Stazione con escursione maggiore:", station_with_max_range(stats))
 
+uscita = input("Percorso del file di output: ").strip()
+with open(uscita, "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["station", "mean_temperature", "temperature_range", "above_mean"])
+    for stazione, s in stats.items():
+        writer.writerow([stazione,
+                         f"{s['mean_temperature']:.2f}",
+                         f"{s['temperature_range']:.2f}",
+                         s["above_mean"]])
+print("Statistiche salvate in", uscita)
